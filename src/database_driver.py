@@ -166,7 +166,7 @@ def create_test_days():
                 (50, 'Saturday', 1, '2026-11-28', 101, 102, 100, 0, 0),
                 (51, 'Sunday', 1, '2026-11-29', 103, 104, 105, 0, 0),
                 (52, 'Monday', 1, '2026-11-30', 101, 104, 106, 107, 0),
-                (53, 'Tuesday', 1, '2026-12-1', 108, 0, 0, 0, 0),
+                (53, 'Tuesday', 1, '2026-12-1', 108, 109, 0, 0, 0),
                 (54, 'Wednesday', 1, '2026-12-2', 0, 0, 0, 0, 0)
             ]
             meals_data = [
@@ -558,7 +558,9 @@ def create_test_days():
                 (108, 52),
                 (108, 52),
                 (108, 68),
-                (108, 95)
+                (108, 95),
+                (109, 97),
+                (109, 98)
             ]
             foodstuffs_data = [
                 (1, 'Wheat Bagel', 1, 220, 45, 10, 6, 2),
@@ -656,7 +658,9 @@ def create_test_days():
                 (93, 'tilapia 6 oz', 1, 130, 0, 32, 0, 1),
                 (94, 'Dry Roasted Edamame 1 oz', 1, 130, 10, 14, 8, 4),
                 (95, 'Bear Naked Vanilla Almond Granola 1/2 cup', 1, 200, 35, 5, 4, 8),
-                (96, 'Bear Naked Vanilla Almond Granola 1/4 cup', 1, 120, 19, 3, 2, 4)
+                (96, 'Bear Naked Vanilla Almond Granola 1/4 cup', 1, 120, 19, 3, 2, 4),
+                (97, 'Barilla Protein+ Pasta 2 oz', 1, 190, 38, 10, 5, 1),
+                (98, 'Bear Creek Country Good Chili & Ham 1 cup', 1, 176, 27, 15, 6, 2.5)
             ]
             bp_data = [
                 (1, '2026-11-24', 117, 81, 1),
