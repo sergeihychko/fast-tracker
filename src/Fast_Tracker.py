@@ -100,7 +100,6 @@ class MainApp(tk.Tk):
         else:
             print(f"Database '{db_path}' does not exist.")
 
-        user_id = 0
         database_driver.init()
         database_driver.create_user()
         database_driver.create_test_days()
