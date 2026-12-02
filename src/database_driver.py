@@ -166,8 +166,9 @@ def create_test_days():
                 (50, 'Saturday', 1, '2026-11-28', 101, 102, 100, 0, 0),
                 (51, 'Sunday', 1, '2026-11-29', 103, 104, 105, 0, 0),
                 (52, 'Monday', 1, '2026-11-30', 101, 104, 106, 107, 0),
-                (53, 'Tuesday', 1, '2026-12-1', 108, 109, 0, 0, 0),
-                (54, 'Wednesday', 1, '2026-12-2', 0, 0, 0, 0, 0)
+                (53, 'Tuesday', 1, '2026-12-1', 108, 109, 110, 0, 0),
+                (54, 'Wednesday', 1, '2026-12-2', 111, 0, 0, 0, 0),
+                (55, 'Thursday', 1, '2026-12-3', 0, 0, 0, 0, 0)
             ]
             meals_data = [
                 (1, 1),
@@ -560,7 +561,11 @@ def create_test_days():
                 (108, 68),
                 (108, 95),
                 (109, 97),
-                (109, 98)
+                (109, 98),
+                (110, 97),
+                (110, 98),
+                (111, 52),
+                (111, 52)
             ]
             foodstuffs_data = [
                 (1, 'Wheat Bagel', 1, 220, 45, 10, 6, 2),
@@ -660,16 +665,18 @@ def create_test_days():
                 (95, 'Bear Naked Vanilla Almond Granola 1/2 cup', 1, 200, 35, 5, 4, 8),
                 (96, 'Bear Naked Vanilla Almond Granola 1/4 cup', 1, 120, 19, 3, 2, 4),
                 (97, 'Barilla Protein+ Pasta 2 oz', 1, 190, 38, 10, 5, 1),
-                (98, 'Bear Creek Country Good Chili & Ham 1 cup', 1, 176, 27, 15, 6, 2.5)
+                (98, 'Bear Creek Country Good Chili & Ham 1 cup', 1, 176, 27, 15, 6, 2.5),
+                (99, 'Mandarin Oranges 1/2 cup', 1, 35, 9, 1, 1, 0)
             ]
             bp_data = [
                 (1, '2026-11-24', 117, 81, 1),
                 (2, '2026-11-26', 115, 75, 1),
+                (3, '2026-12-02', 122, 79, 1)
             ]
             hr_data = [
                 (1, '2026-11-24', 84, 1 ),
-                (2, '2026-11-25', 61, 1),
-                (3, '2026-11-26', 69, 1)
+                (2, '2026-11-26', 69, 1),
+                (3, '2026-12-02', 72, 1)
             ]
 
             cursor.executemany("INSERT INTO days (id, name, user_id, actual_date, meal1, meal2, meal3, meal4, meal5) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", days_data)
@@ -985,11 +992,10 @@ def get_month_ids_hr(month, year, user_id):
             SELECT id 
             FROM heartrate 
             WHERE CAST(strftime('%Y', actual_date) AS INTEGER) = ? 
-            AND CAST(strftime('%m', actual_date) AS INTEGER) = ?
             AND user_id = ?
         """
         #print("query : " + str(query))
-        cursor.execute(query, (year, month, user_id))
+        cursor.execute(query, (year, user_id))
         ids = [row[0] for row in cursor.fetchall()]
         return ids
 
@@ -1001,11 +1007,10 @@ def get_month_ids_bp(month, year, user_id):
             SELECT id 
             FROM bp 
             WHERE CAST(strftime('%Y', actual_date) AS INTEGER) = ? 
-            AND CAST(strftime('%m', actual_date) AS INTEGER) = ?
             AND user_id = ?
         """
         #print("query : " + str(query))
-        cursor.execute(query, (year, month, user_id))
+        cursor.execute(query, (year, user_id))
         ids = [row[0] for row in cursor.fetchall()]
         return ids
 
