@@ -167,8 +167,9 @@ def create_test_days():
                 (51, 'Sunday', 1, '2026-11-29', 103, 104, 105, 0, 0),
                 (52, 'Monday', 1, '2026-11-30', 101, 104, 106, 107, 0),
                 (53, 'Tuesday', 1, '2026-12-1', 108, 109, 110, 0, 0),
-                (54, 'Wednesday', 1, '2026-12-2', 111, 0, 0, 0, 0),
-                (55, 'Thursday', 1, '2026-12-3', 0, 0, 0, 0, 0)
+                (54, 'Wednesday', 1, '2026-12-2', 111, 109, 8, 112, 0),
+                (55, 'Thursday', 1, '2026-12-3', 113, 0, 0, 0, 0),
+                (56, 'Friday', 1, '2026-12-4', 0, 0, 0, 0, 0)
             ]
             meals_data = [
                 (1, 1),
@@ -565,7 +566,19 @@ def create_test_days():
                 (110, 97),
                 (110, 98),
                 (111, 52),
-                (111, 52)
+                (111, 52),
+                (112, 94),
+                (112, 100),
+                (112, 102),
+                (112, 104),
+                (112, 105),
+                (112, 103),
+                (112, 103),
+                (113, 102),
+                (113, 102),
+                (113, 99),
+                (113, 101),
+                (113, 106)
             ]
             foodstuffs_data = [
                 (1, 'Wheat Bagel', 1, 220, 45, 10, 6, 2),
@@ -666,7 +679,14 @@ def create_test_days():
                 (96, 'Bear Naked Vanilla Almond Granola 1/4 cup', 1, 120, 19, 3, 2, 4),
                 (97, 'Barilla Protein+ Pasta 2 oz', 1, 190, 38, 10, 5, 1),
                 (98, 'Bear Creek Country Good Chili & Ham 1 cup', 1, 176, 27, 15, 6, 2.5),
-                (99, 'Mandarin Oranges 1/2 cup', 1, 35, 9, 1, 1, 0)
+                (99, 'Mandarin Oranges 1/2 cup', 1, 35, 9, 1, 1, 0),
+                (100, 'Yakult Probiotic Drink Light', 1, 25, 6, 1, 2, 0),
+                (101, 'Hard-Boiled Eggs medium 2', 1, 120, 0, 12, 0, 8),
+                (102, 'Organic Cottage Cheese 1/2 cup', 1, 80, 4, 14, 0, 2),
+                (103, 'turkey pepperoni', 1, 80, 0, 9, 0, 5),
+                (104, 'Roasted Red Pepper Hummus 2 tbsp', 1, 50, 6, 2, 1, 2),
+                (105, 'Baby Carrots', 1, 30, 7, 1, 3, 0),
+                (106, 'Kimchi - Lightly Fermented Vegetables 1oz', 1, 10, 3, 0, 1, 0)
             ]
             bp_data = [
                 (1, '2026-11-24', 117, 81, 1),
