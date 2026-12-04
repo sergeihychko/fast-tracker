@@ -6,6 +6,9 @@ __pycache__/
 # C extensions
 *.so
 
+# Sample data populating file
+src/data_load.py
+
 # Distribution / packaging
 .Python
 build/
