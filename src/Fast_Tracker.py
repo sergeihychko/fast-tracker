@@ -102,7 +102,7 @@ class MainApp(tk.Tk):
 
         database_driver.init()
         database_driver.create_user()
-        database_driver.create_test_days()
+        database_driver.create_test_data()
 
         def login():
             if int(self.debug) < 1:
