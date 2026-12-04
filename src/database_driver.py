@@ -219,6 +219,12 @@ def find_next_id(table_name):
     except sqlite3.OperationalError as e:
         print("Error finding next ID sequence : " + str(e))
 
+def get_monthly_averages(month, year):
+    print("monthly IDs for : "+ str(month) + " / " + str(year))
+    ids = get_month_ids(month, year)
+    print("IDs for the month : " + str(month) + " : " + str(ids))
+    return ids
+
 def get_month_ids(month, year):
     with sqlite3.connect('../data/fast-tracker.db') as conn:
         cursor = conn.cursor()
@@ -228,19 +234,14 @@ def get_month_ids(month, year):
             WHERE CAST(strftime('%Y', actual_date) AS INTEGER) = ? 
             AND CAST(strftime('%m', actual_date) AS INTEGER) = ?
         """
-        #print("query : " + str(query))
+        print("get_month_ids : query : " + str(query))
         cursor.execute(query, (year, month))
         ids = cursor.fetchall()
         return ids
 
-def get_monthly_averages(month, year):
-    ids = get_month_ids(month, year)
-    print("IDs for the month : " + str(month) + " : " + str(ids))
-    return ids
-
 def get_daily_calorie_totals(month, year, ids):
     calories = []
-    print("in stub get_daily_calorie_totals(month, year)")
+    print("in stub get_daily_calorie_totals(month " + str(month) + ", year " + str(year) + ")")
     for id in ids:
         daily_c = get_daily_calories(id)
         calories.append(daily_c)

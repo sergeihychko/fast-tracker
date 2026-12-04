@@ -82,7 +82,7 @@ class MainApp(tk.Tk):
         self.edit_d_frame = tk.Frame(root, background="#333333")
         self.edit_fs_frame = tk.Frame(root, background="#333333")
         self.report_frame = tk.Frame(root, background="#333333")
-        self.report_month = 11
+        self.report_month = 12
         self.report_year = 2026
         self.popup = None
         self.inner_frame = None
